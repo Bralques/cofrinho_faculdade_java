@@ -4,49 +4,49 @@ import java.util.ArrayList;
 public class Cofrinho {
     
     // ArrayList para armazenar as moedas
-    // Usa polimorfismo: guarda objetos do tipo Moeda (pode ser Real, Dolar ou Euro)
-    private ArrayList<Moeda> listaMoedas;
+    // Usa polimorfismo: guarda objetos do tipo moeda (pode ser real, dolar ou euro)
+    private ArrayList<moeda> listamoedas;
     
     // Construtor que inicializa a lista vazia
     public Cofrinho() {
-        this.listaMoedas = new ArrayList<>();
+        this.listamoedas = new ArrayList<>();
     }
     
     // Método para adicionar uma moeda ao cofrinho
-    public void adicionar(Moeda moeda) {
-        this.listaMoedas.add(moeda);
-        System.out.println("Moeda adicionada com sucesso!");
+    public void adicionar(moeda moeda) {
+        this.listamoedas.add(moeda);
+        System.out.println("moeda adicionada com sucesso!");
     }
     
     // Método para remover uma moeda específica do cofrinho
-    public void remover(Moeda moeda) {
+    public void remover(moeda moeda) {
         // Usa o método equals para encontrar e remover a moeda
-        if (this.listaMoedas.remove(moeda)) {
-            System.out.println("Moeda removida com sucesso!");
+        if (this.listamoedas.remove(moeda)) {
+            System.out.println("moeda removida com sucesso!");
         } else {
-            System.out.println("Moeda não encontrada no cofrinho!");
+            System.out.println("moeda não encontrada no cofrinho!");
         }
     }
     
     // Método para listar todas as moedas do cofrinho
-    public void listagemMoedas() {
-        if (this.listaMoedas.isEmpty()) {
+    public void listagemmoedas() {
+        if (this.listamoedas.isEmpty()) {
             System.out.println("O cofrinho está vazio!");
             return;
         }
         
-        System.out.println("\n===== MOEDAS NO COFRINHO =====");
+        System.out.println("\n===== moedaS NO COFRINHO =====");
         // Percorre a lista e chama o método info() de cada moeda
         // Aqui acontece o polimorfismo: cada tipo de moeda exibe sua info de forma diferente
-        for (Moeda moeda : this.listaMoedas) {
+        for (moeda moeda : this.listamoedas) {
             moeda.info();
         }
         System.out.println("==============================\n");
     }
     
-    // Método para calcular o valor total convertido para Real
+    // Método para calcular o valor total convertido para real
     public void totalConvertido() {
-        if (this.listaMoedas.isEmpty()) {
+        if (this.listamoedas.isEmpty()) {
             System.out.println("O cofrinho está vazio!");
             return;
         }
@@ -55,12 +55,12 @@ public class Cofrinho {
         
         // Percorre todas as moedas e soma os valores convertidos
         // Polimorfismo: cada moeda converte usando seu próprio método
-        for (Moeda moeda : this.listaMoedas) {
-            total += moeda.converterParaReal();
+        for (moeda moeda : this.listamoedas) {
+            total += moeda.converterParareal();
         }
         
         System.out.println("\n===== VALOR TOTAL =====");
-        System.out.println("Total convertido em Real: R$ " + String.format("%.2f", total));
+        System.out.println("Total convertido em real: R$ " + String.format("%.2f", total));
         System.out.println("=======================\n");
     }
 }

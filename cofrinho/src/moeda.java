@@ -1,16 +1,16 @@
 // Classe abstrata que serve como base para todos os tipos de moeda
-public abstract class Moeda {
+public abstract class moeda {
     // Atributo protegido para que as classes filhas possam acessar
     protected double valor;
     
     // Construtor que recebe o valor da moeda
-    public Moeda(double valor) {
+    public moeda(double valor) {
         this.valor = valor;
     }
     
     // Método abstrato que cada moeda específica deve implementar
-    // Converte o valor da moeda para Real (BRL)
-    public abstract double converterParaReal();
+    // Converte o valor da moeda para real (BRL)
+    public abstract double converterParareal();
     
     // Método abstrato para exibir informações da moeda
     public abstract void info();
@@ -32,7 +32,7 @@ public abstract class Moeda {
         if (obj == null) return false;
         if (getClass() != obj.getClass()) return false;
         
-        Moeda outra = (Moeda) obj;
+        moeda outra = (moeda) obj;
         return Double.compare(outra.valor, valor) == 0;
     }
 }
