@@ -1,121 +1,144 @@
 import java.util.Scanner;
 
-// Classe principal que contém o método main e o menu de interação
-public class principal {
+// Classe principal que inicia o programa e controla o fluxo de interação com o usuário
+// Aqui fica o menu e todas as chamadas para as funcionalidades do cofrinho
+public class Principal {
     
     public static void main(String[] args) {
-        // Cria o Scanner para ler entrada do usuário
-        Scanner sc = new Scanner(System.in);
+        // Scanner para capturar as entradas do usuário via teclado
+        Scanner entrada = new Scanner(System.in);
         
-        // Cria uma instância do Cofrinho
-        Cofrinho cofrinho = new Cofrinho();
+        // Instancia o objeto cofrinho que vai gerenciar as moedas
+        Cofrinho meuCofrinho = new Cofrinho();
         
-        int opcao;
+        int opcaoEscolhida;
         
-        // Loop principal do menu
+        // Loop principal que mantém o programa rodando até o usuário decidir sair
         do {
-            // Exibe o menu de opções
-            System.out.println("\n===== COFRINHO DE Moedas =====");
-            System.out.println("1 - Adicionar Moeda");
-            System.out.println("2 - Remover Moeda");
-            System.out.println("3 - Listar Moedas");
-            System.out.println("4 - Calcular Total em real");
-            System.out.println("0 - Sair");
-            System.out.println("==============================");
-            System.out.print("Escolha uma opção: ");
+            // Apresentação do menu principal com todas as opções disponíveis
+            System.out.println("\n╔════════════════════════════════════╗");
+            System.out.println("║     COFRINHO VIRTUAL - MENU        ║");
+            System.out.println("╠════════════════════════════════════╣");
+            System.out.println("║  1 → Guardar moeda no cofrinho     ║");
+            System.out.println("║  2 → Retirar moeda do cofrinho     ║");
+            System.out.println("║  3 → Ver todas as moedas           ║");
+            System.out.println("║  4 → Calcular valor total (R$)     ║");
+            System.out.println("║  0 → Sair do programa              ║");
+            System.out.println("╚════════════════════════════════════╝");
+            System.out.print("Digite sua escolha: ");
             
-            opcao = sc.nextInt();
+            opcaoEscolhida = entrada.nextInt();
             
-            // Switch para tratar cada opção do menu
-            switch (opcao) {
+            // Estrutura de decisão que direciona para cada funcionalidade
+            switch (opcaoEscolhida) {
                 case 1:
-                    adicionarmoeda(sc, cofrinho);
+                    // Chama o método para adicionar moeda
+                    inserirNovaMoeda(entrada, meuCofrinho);
                     break;
+                    
                 case 2:
-                    removermoeda(sc, cofrinho);
+                    // Chama o método para remover moeda
+                    excluirMoeda(entrada, meuCofrinho);
                     break;
+                    
                 case 3:
-                    cofrinho.listagemmoedas();
+                    // Mostra todas as moedas guardadas
+                    meuCofrinho.exibirMoedas();
                     break;
+                    
                 case 4:
-                    cofrinho.totalConvertido();
+                    // Calcula e mostra o valor total
+                    meuCofrinho.calcularValorTotal();
                     break;
+                    
                 case 0:
-                    System.out.println("\nEncerrando o programa... Até logo!");
+                    // Mensagem de despedida ao encerrar
+                    System.out.println("\n╔════════════════════════════════════╗");
+                    System.out.println("║  Obrigado por usar o Cofrinho!     ║");
+                    System.out.println("║  Volte sempre! 💰                  ║");
+                    System.out.println("╚════════════════════════════════════╝\n");
                     break;
+                    
                 default:
-                    System.out.println("\nOpção inválida! Tente novamente.");
+                    // Tratamento para opções inválidas
+                    System.out.println("\n⚠ Opção inválida! Por favor, escolha uma opção entre 0 e 4.");
             }
             
-        } while (opcao != 0);
+        } while (opcaoEscolhida != 0);
         
-        // Fecha o Scanner
-        sc.close();
+        // Libera os recursos do Scanner ao finalizar
+        entrada.close();
     }
     
-    // Método auxiliar para adicionar moedas
-    private static void adicionarmoeda(Scanner sc, Cofrinho cofrinho) {
-        System.out.println("\n=== Adicionar moeda ===");
-        System.out.println("1 - real");
-        System.out.println("2 - Dólar");
-        System.out.println("3 - euro");
-        System.out.print("Escolha o tipo de moeda: ");
-        int tipomoeda = sc.nextInt();
+    // Método auxiliar que gerencia o processo de adicionar uma nova moeda
+    private static void inserirNovaMoeda(Scanner entrada, Cofrinho cofrinho) {
+        System.out.println("\n--- Adicionar Nova Moeda ---");
+        System.out.println("Tipos disponíveis:");
+        System.out.println("  [1] Real (BRL)");
+        System.out.println("  [2] Dólar (USD)");
+        System.out.println("  [3] Euro (EUR)");
+        System.out.print("Qual tipo de moeda? ");
+        int tipoMoeda = entrada.nextInt();
         
-        System.out.print("Digite o valor da moeda: ");
-        double valor = sc.nextDouble();
+        System.out.print("Digite o valor: ");
+        double valorMoeda = entrada.nextDouble();
         
-        // Usa polimorfismo: cria o objeto específico mas armazena como moeda
-        moeda moeda = null;
+        // Variável que vai receber o objeto moeda criado
+        // Usa polimorfismo: pode apontar para Real, Dolar ou Euro
+        Moeda novaMoeda = null;
         
-        switch (tipomoeda) {
+        // Cria o objeto correto baseado na escolha do usuário
+        switch (tipoMoeda) {
             case 1:
-                moeda = new real(valor);
+                novaMoeda = new Real(valorMoeda);
                 break;
             case 2:
-                moeda = new dolar(valor);
+                novaMoeda = new Dolar(valorMoeda);
                 break;
             case 3:
-                moeda = new euro(valor);
+                novaMoeda = new Euro(valorMoeda);
                 break;
             default:
-                System.out.println("Tipo de moeda inválido!");
-                return;
+                System.out.println("✗ Tipo de moeda inválido!");
+                return; // Sai do método sem adicionar nada
         }
         
-        cofrinho.adicionar(moeda);
+        // Adiciona a moeda criada no cofrinho
+        cofrinho.guardarMoeda(novaMoeda);
     }
     
-    // Método auxiliar para remover moedas
-    private static void removermoeda(Scanner sc, Cofrinho cofrinho) {
-        System.out.println("\n=== Remover moeda ===");
-        System.out.println("1 - real");
-        System.out.println("2 - Dólar");
-        System.out.println("3 - euro");
-        System.out.print("Escolha o tipo de moeda: ");
-        int tipomoeda = sc.nextInt();
+    // Método auxiliar que trata a remoção de moedas do cofrinho
+    private static void excluirMoeda(Scanner entrada, Cofrinho cofrinho) {
+        System.out.println("\n--- Retirar Moeda ---");
+        System.out.println("Qual moeda deseja retirar?");
+        System.out.println("  [1] Real (BRL)");
+        System.out.println("  [2] Dólar (USD)");
+        System.out.println("  [3] Euro (EUR)");
+        System.out.print("Tipo: ");
+        int tipoMoeda = entrada.nextInt();
         
-        System.out.print("Digite o valor da moeda: ");
-        double valor = sc.nextDouble();
+        System.out.print("Valor exato da moeda: ");
+        double valorMoeda = entrada.nextDouble();
         
         // Cria uma moeda temporária para buscar e remover
-        moeda moeda = null;
+        Moeda moedaParaRemover = null;
         
-        switch (tipomoeda) {
+        switch (tipoMoeda) {
             case 1:
-                moeda = new real(valor);
+                moedaParaRemover = new Real(valorMoeda);
                 break;
             case 2:
-                moeda = new dolar(valor);
+                moedaParaRemover = new Dolar(valorMoeda);
                 break;
             case 3:
-                moeda = new euro(valor);
+                moedaParaRemover = new Euro(valorMoeda);
                 break;
             default:
-                System.out.println("Tipo de moeda inválido!");
+                System.out.println("✗ Tipo de moeda inválido!");
                 return;
         }
         
-        cofrinho.remover(moeda);
+        // Tenta remover a moeda do cofrinho
+        cofrinho.retirarMoeda(moedaParaRemover);
     }
 }

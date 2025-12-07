@@ -1,38 +1,46 @@
-// Classe abstrata que serve como base para todos os tipos de moeda
-public abstract class moeda {
-    // Atributo protegido para que as classes filhas possam acessar
-    protected double valor;
+// Classe base abstrata que define o modelo para todas as moedas do sistema
+// Esta classe não pode ser instanciada diretamente, apenas suas subclasses
+public abstract class Moeda {
+    // Atributo que armazena a quantia em dinheiro desta moeda
+    // Protegido para permitir acesso direto pelas classes filhas
+    protected double quantia;
     
-    // Construtor que recebe o valor da moeda
-    public moeda(double valor) {
-        this.valor = valor;
+    // Método construtor que inicializa o valor da moeda
+    public Moeda(double quantia) {
+        this.quantia = quantia;
     }
     
-    // Método abstrato que cada moeda específica deve implementar
-    // Converte o valor da moeda para real (BRL)
-    public abstract double converterParareal();
+    // Método abstrato que força cada tipo de moeda a implementar sua própria conversão
+    // Retorna o valor equivalente em moeda brasileira (Real)
+    public abstract double paraReal();
     
-    // Método abstrato para exibir informações da moeda
-    public abstract void info();
+    // Método abstrato que cada moeda usa para exibir suas informações específicas
+    public abstract void mostrarDetalhes();
     
-    // Getters e Setters
-    public double getValor() {
-        return valor;
+    // Métodos de acesso (getters e setters) para o atributo quantia
+    public double getQuantia() {
+        return quantia;
     }
     
-    public void setValor(double valor) {
-        this.valor = valor;
+    public void setQuantia(double quantia) {
+        this.quantia = quantia;
     }
     
-    // Método equals para comparar moedas (útil para remoção)
-    // Duas moedas são iguais se têm o mesmo tipo e valor
+    // Sobrescrita do método equals para permitir comparação entre moedas
+    // Duas moedas são consideradas iguais quando possuem mesmo tipo e mesmo valor
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null) return false;
-        if (getClass() != obj.getClass()) return false;
+    public boolean equals(Object objeto) {
+        // Verifica se está comparando com ele mesmo
+        if (this == objeto) return true;
         
-        moeda outra = (moeda) obj;
-        return Double.compare(outra.valor, valor) == 0;
+        // Verifica se o objeto é nulo
+        if (objeto == null) return false;
+        
+        // Verifica se são da mesma classe
+        if (getClass() != objeto.getClass()) return false;
+        
+        // Faz o cast e compara os valores
+        Moeda outraMoeda = (Moeda) objeto;
+        return Double.compare(outraMoeda.quantia, quantia) == 0;
     }
 }

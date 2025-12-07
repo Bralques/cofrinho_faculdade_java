@@ -1,31 +1,32 @@
-// Classe que representa moedas em euro (EUR)
-public class euro extends moeda {
+// Classe que representa a moeda europeia (Euro - EUR)
+// Herda as características básicas da classe Moeda
+public class Euro extends Moeda {
     
-    // Taxa de conversão de euro para real
-    // Você pode ajustar este valor conforme necessário
-    private static final double COTACAO = 5.50;
+    // Constante com o valor de conversão do euro para o real brasileiro
+    // Baseado em cotações de mercado, pode ser modificado quando necessário
+    private static final double TAXA_CAMBIO = 5.50;
     
-    // Construtor que chama o construtor da classe pai
-    public euro(double valor) {
-        super(valor);
+    // Construtor que define o valor inicial em euros
+    public Euro(double quantia) {
+        super(quantia);
     }
     
-    // Implementação do método de conversão
-    // Multiplica o valor em euro pela cotação
+    // Implementação personalizada da conversão cambial
+    // Calcula quanto vale esta quantia de euros em reais
     @Override
-    public double converterParareal() {
-        return this.valor * COTACAO;
+    public double paraReal() {
+        return this.quantia * TAXA_CAMBIO;
     }
     
-    // Implementação do método info para exibir dados da moeda
+    // Método responsável por apresentar os dados desta moeda
     @Override
-    public void info() {
-        System.out.println("euro: € " + String.format("%.2f", this.valor));
+    public void mostrarDetalhes() {
+        System.out.println("Euro (EUR): € " + String.format("%.2f", this.quantia));
     }
     
-    // Sobrescrita do toString para facilitar exibição
+    // Conversão do objeto para formato de texto legível
     @Override
     public String toString() {
-        return "euro: € " + String.format("%.2f", this.valor);
+        return "Euro (EUR): € " + String.format("%.2f", this.quantia);
     }
 }

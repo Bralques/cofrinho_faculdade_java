@@ -1,27 +1,28 @@
-// Classe que representa moedas em real (BRL)
-public class real extends moeda {
+// Classe que representa a moeda brasileira (Real - BRL)
+// Herda da classe abstrata Moeda
+public class Real extends Moeda {
     
-    // Construtor que chama o construtor da classe pai
-    public real(double valor) {
-        super(valor);
+    // Construtor que recebe o valor e repassa para a classe mãe
+    public Real(double quantia) {
+        super(quantia);
     }
     
-    // Implementação do método de conversão
-    // Como já está em real, apenas retorna o próprio valor
+    // Implementação da conversão para Real
+    // Como já é Real, simplesmente retorna o próprio valor sem conversão
     @Override
-    public double converterParareal() {
-        return this.valor;
+    public double paraReal() {
+        return this.quantia;
     }
     
-    // Implementação do método info para exibir dados da moeda
+    // Implementação do método que mostra informações desta moeda
     @Override
-    public void info() {
-        System.out.println("real: R$ " + String.format("%.2f", this.valor));
+    public void mostrarDetalhes() {
+        System.out.println("Real (BRL): R$ " + String.format("%.2f", this.quantia));
     }
     
-    // Sobrescrita do toString para facilitar exibição
+    // Método toString para representação textual do objeto
     @Override
     public String toString() {
-        return "real: R$ " + String.format("%.2f", this.valor);
+        return "Real (BRL): R$ " + String.format("%.2f", this.quantia);
     }
 }

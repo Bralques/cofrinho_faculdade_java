@@ -1,31 +1,32 @@
-// Classe que representa moedas em Dólar (USD)
-public class dolar extends moeda {
+// Classe que representa a moeda americana (Dólar - USD)
+// Estende a classe base Moeda
+public class Dolar extends Moeda {
     
-    // Taxa de conversão de Dólar para real
-    // Você pode ajustar este valor conforme necessário
-    private static final double COTACAO = 5.00;
+    // Constante que define a taxa de câmbio do dólar para real
+    // Este valor pode ser ajustado conforme a cotação atual do mercado
+    private static final double TAXA_CAMBIO = 5.00;
     
-    // Construtor que chama o construtor da classe pai
-    public dolar(double valor) {
-        super(valor);
+    // Construtor que inicializa o valor em dólares
+    public Dolar(double quantia) {
+        super(quantia);
     }
     
-    // Implementação do método de conversão
-    // Multiplica o valor em dólar pela cotação
+    // Implementação do método de conversão para moeda brasileira
+    // Multiplica o valor em dólar pela taxa de câmbio atual
     @Override
-    public double converterParareal() {
-        return this.valor * COTACAO;
+    public double paraReal() {
+        return this.quantia * TAXA_CAMBIO;
     }
     
-    // Implementação do método info para exibir dados da moeda
+    // Método que exibe as informações desta moeda no console
     @Override
-    public void info() {
-        System.out.println("Dólar: US$ " + String.format("%.2f", this.valor));
+    public void mostrarDetalhes() {
+        System.out.println("Dólar (USD): US$ " + String.format("%.2f", this.quantia));
     }
     
-    // Sobrescrita do toString para facilitar exibição
+    // Representação em texto desta moeda
     @Override
     public String toString() {
-        return "Dólar: US$ " + String.format("%.2f", this.valor);
+        return "Dólar (USD): US$ " + String.format("%.2f", this.quantia);
     }
 }
